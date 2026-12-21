@@ -1,0 +1,36 @@
+easyblock = 'CMakeMake'
+
+name = 'RAJA'
+version = '2025.12.2'
+
+homepage = 'https://github.com/LLNL/RAJA'
+description = """
+RAJA is a software abstraction framework for developing
+performance-portable HPC applications.
+"""
+
+toolchain = {'name': 'GCC', 'version': '13.3.0'}
+
+source_urls = ['https://github.com/LLNL/RAJA/releases/download/v%(version)s/']
+sources = ['RAJA-v%(version)s.tar.gz']
+
+builddependencies = [
+    ('CMake', '3.31.8'),
+]
+
+configopts = ' '.join([
+    '-DCMAKE_BUILD_TYPE=Release',
+    '-DCMAKE_POSITION_INDEPENDENT_CODE=ON',
+    '-DRAJA_ENABLE_OPENMP=ON',
+    '-DRAJA_ENABLE_CUDA=OFF',
+    '-DRAJA_ENABLE_HIP=OFF',
+    '-DRAJA_ENABLE_TESTS=OFF',
+    '-DRAJA_ENABLE_EXAMPLES=OFF',
+])
+
+sanity_check_paths = {
+    'files': [],
+    'dirs': ['include', 'lib'],
+}
+
+moduleclass = 'lib'
