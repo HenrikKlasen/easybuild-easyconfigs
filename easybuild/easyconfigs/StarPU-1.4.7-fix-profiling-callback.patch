@@ -1,8 +1,0 @@
---- a/src/profiling/callbacks.c
-+++ b/src/profiling/callbacks.c
-@@ -39,1 +39,4 @@
--void _starpu_prof_tool_event_dummy_func()
-+void _starpu_prof_tool_event_dummy_func(
-+    struct starpu_prof_tool_info *info,
-+    union starpu_prof_tool_event_info *event_info,
-+    struct starpu_prof_tool_api_info *api_info)
