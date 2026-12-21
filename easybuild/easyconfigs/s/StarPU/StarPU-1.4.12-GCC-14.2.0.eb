@@ -1,0 +1,40 @@
+easyblock = 'ConfigureMake'
+
+name = 'StarPU'
+version = '1.4.12'
+
+homepage = 'https://starpu.gitlabpages.inria.fr/'
+description = """
+StarPU is a task-based runtime system for heterogeneous
+multicore architectures, supporting CPU and GPU execution.
+"""
+
+toolchain = {'name': 'GCC', 'version': '14.2.0'}
+
+source_urls = [
+    'https://files.inria.fr/starpu/starpu-%(version)s/',
+]
+sources = [SOURCELOWER_TAR_GZ]
+
+dependencies = [
+    ('hwloc', '2.11.2'),
+]
+
+builddependencies = [
+    ('pkgconf', '2.3.0'),
+]
+
+configopts = ' '.join([
+    '--enable-openmp',
+    '--disable-cuda',
+    '--disable-opencl',
+    '--disable-mpi',
+    '--disable-build-doc',
+])
+
+sanity_check_paths = {
+    'files': ['bin/starpu_machine_display'],
+    'dirs': ['include', 'lib'],
+}
+
+moduleclass = 'lib'
